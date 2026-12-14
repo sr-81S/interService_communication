@@ -1,0 +1,55 @@
+# Compiled Java class files & archives
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Maven build outputs (applies to consumer/target, eureka/target, provider/target)
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+# Keep Maven Wrapper JARs so others can run ./mvnw without installing Maven
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse / VS Code (in case anyone opens the repo in another IDE)
+.settings/
+.classpath
+.project
+.factorypath
+.vscode/
+
+# Logs & temporary files
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~.nib
+
+# Environment & local secrets (optional: uncomment if you add local .env files)
+.env
+.env.local
+
+# Windows / macOS OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
