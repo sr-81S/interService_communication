@@ -1,5 +1,7 @@
 package com.ecom.consumer.webclient;
 
+
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +18,7 @@ public class WebClientConfig {
     }
 
     @Bean
-    public WebClient webClient(WebClient.Builder builder) {
+    public WebClient webClient(@Qualifier("loadbalancedWebClientBuilder") WebClient.Builder builder) {
 
         return builder.baseUrl("http://provider-service").build();
     }

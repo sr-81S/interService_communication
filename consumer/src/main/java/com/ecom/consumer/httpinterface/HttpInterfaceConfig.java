@@ -1,5 +1,9 @@
 package com.ecom.consumer.httpinterface;
 
+
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.client.RestClient;
@@ -15,22 +19,34 @@ import org.springframework.web.util.DefaultUriBuilderFactory;
 public class HttpInterfaceConfig {
 
     //for WebClient
-//    @Bean
-//    public ProviderHttpInterface httpInterface() {
-//        WebClient webClient = WebClient.builder()
-//                .baseUrl("http://localhost:8081")
-//                .build();
-//        WebClientAdapter adapter = WebClientAdapter.create(webClient);
-//        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
-//        ProviderHttpInterface service = factory.createClient(ProviderHttpInterface.class);
-//        return service;
-//    }
+    @Bean
+    @LoadBalanced
+    public WebClient.Builder loadWebClientBuilder(){
+       return WebClient.builder();
+    }
 
-    //for RestClient
+    @Bean
+    public ProviderHttpInterface httpInterface(@Qualifier("loadWebClientBuilder") WebClient.Builder webClientBuilder) {
+        WebClient webClient = webClientBuilder
+                .baseUrl("http://provider-service")
+                .build();
+        WebClientAdapter adapter = WebClientAdapter.create(webClient);
+        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
+        ProviderHttpInterface service = factory.createClient(ProviderHttpInterface.class);
+        return service;
+    }
+
+    //for RestClient with load balaence
 //    @Bean
-//    public ProviderHttpInterface httpInterface() {
-//        RestClient restClient = RestClient.builder()
-//            .baseUrl("http://localhost:8081")
+//    @LoadBalanced
+//    public RestClient.Builder loadRestClientBuilder() {
+//        return RestClient.builder();
+//    }
+//
+//    @Bean
+//    public ProviderHttpInterface httpInterface(@Qualifier("loadRestClientBuilder") RestClient.Builder restClientBuilder) {
+//        RestClient restClient = restClientBuilder
+//            .baseUrl("http://provider-service")
 //            .build();
 //        RestClientAdapter adapter = RestClientAdapter.create(restClient);
 //        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
@@ -38,14 +54,20 @@ public class HttpInterfaceConfig {
 //        return service;
 //    }
 
-    //for Rest Template
-    @Bean
-    public ProviderHttpInterface httpInterface() {
-        RestTemplate restTemplate = new RestTemplate();
-        restTemplate.setUriTemplateHandler(new DefaultUriBuilderFactory("http://localhost:8081"));
-        RestTemplateAdapter adapter = RestTemplateAdapter.create(restTemplate);
-        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
-        ProviderHttpInterface service = factory.createClient(ProviderHttpInterface.class);
-        return service;
-    }
+    //for Rest Template with load balanece
+
+//    @Bean
+//    @LoadBalanced
+//    public RestTemplate restTemplateWithLoadBalanced(RestTemplateBuilder builder ) {
+//        return new RestTemplate();
+//    }
+//
+//    @Bean
+//    public ProviderHttpInterface httpInterface(@Qualifier("restTemplateWithLoadBalanced")RestTemplate restTemplate) {
+//        restTemplate.setUriTemplateHandler(new DefaultUriBuilderFactory("http://provider-service"));
+//        RestTemplateAdapter adapter = RestTemplateAdapter.create(restTemplate);
+//        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(adapter).build();
+//        ProviderHttpInterface service = factory.createClient(ProviderHttpInterface.class);
+//        return service;
+//    }
 }

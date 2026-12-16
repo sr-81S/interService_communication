@@ -1,5 +1,6 @@
 package com.ecom.consumer.restclient;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.client.loadbalancer.LoadBalanced;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +16,7 @@ public class RestClientConfig {
     }
 
     @Bean
-    public RestClient restClient(RestClient.Builder builder) {
+    public RestClient restClient(@Qualifier("loadBalancedRestClientBuilder")RestClient.Builder builder) {
         return builder.baseUrl("http://provider-service").build();
     }
 }
