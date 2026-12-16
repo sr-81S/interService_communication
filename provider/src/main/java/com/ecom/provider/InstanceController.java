@@ -13,7 +13,7 @@ public class InstanceController {
     private String port;
     @GetMapping("/instance-info")
     public String getInstanceInfo(){
-        log.info("Request received on Provider /instance");
+        log.info("Request received on Provider /instance-info"+port);
         return " new Instance running on port: " + port;
     }
 }
